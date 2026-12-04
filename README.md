@@ -107,6 +107,9 @@ export GROQ_API_KEY="votre_cle_groq"
 | `LLM_MODEL` | Modèle Groq utilisé ([liste](https://console.groq.com/docs/models)) | `openai/gpt-oss-120b` |
 | `CORS_ALLOWED_ORIGINS` | Origines autorisées | `http://localhost:4200` |
 
+> **Sous Windows**, une fois `GROQ_API_KEY` définie, double-cliquez sur `demarrer.bat` : il ouvre le backend
+> et le frontend dans deux fenêtres, puis le navigateur. Sinon, suivez les étapes 3 et 4.
+
 ### 3. Backend (port 8080)
 
 ```bash
