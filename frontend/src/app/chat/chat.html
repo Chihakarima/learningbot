@@ -1,0 +1,58 @@
+<div class="chat-wrap">
+  <header class="chat-header">
+    <div class="avatar"><i class="bi bi-robot" aria-hidden="true"></i></div>
+    <div class="header-info">
+      <h6>LearningBot</h6>
+      <small>Assistant IA de formation</small>
+    </div>
+    <span class="status-badge"><span class="status-dot"></span>En ligne</span>
+    <button type="button" class="reset-btn" title="Nouvelle conversation" aria-label="Nouvelle conversation"
+            (click)="newConversation()">
+      <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <div class="messages" #messagesContainer aria-live="polite">
+    @for (m of messages(); track $index) {
+      <div class="msg" [class.bot]="m.role === 'bot'" [class.user]="m.role === 'user'">
+        <div class="msg-avatar" [class.user-avatar]="m.role === 'user'">
+          <i [class]="m.role === 'bot' ? 'bi bi-robot' : 'bi bi-person'" aria-hidden="true"></i>
+        </div>
+        <div class="msg-content">
+          @if (m.role === 'bot') {
+            <div class="bubble" [class.error]="m.error" [innerHTML]="m.html"></div>
+          } @else {
+            <div class="bubble">{{ m.text }}</div>
+          }
+          <div class="bubble-meta"><span class="bubble-time">{{ m.time }}</span></div>
+        </div>
+      </div>
+    }
+
+    @if (waitingForFirstChunk()) {
+      <div class="msg bot typing-msg">
+        <div class="msg-avatar"><i class="bi bi-robot" aria-hidden="true"></i></div>
+        <div class="typing-bubble" aria-label="LearningBot écrit…">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="suggestions">
+    @for (s of suggestions; track s) {
+      <button type="button" class="suggestion" [disabled]="loading()" (click)="send(s)">{{ s }}</button>
+    }
+  </div>
+
+  <form class="input-area" (ngSubmit)="send()">
+    <div class="input-box">
+      <input name="query" autocomplete="off" placeholder="Écrivez votre message…" maxlength="2000"
+             [ngModel]="query()" (ngModelChange)="query.set($event)" [disabled]="loading()" />
+    </div>
+    <button type="submit" class="send-btn" aria-label="Envoyer"
+            [class.active]="query().trim() && !loading()" [disabled]="!query().trim() || loading()">
+      <i class="bi bi-send" aria-hidden="true"></i>
+    </button>
+  </form>
+</div>
